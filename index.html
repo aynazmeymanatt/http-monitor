@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>داشبورد پایش HTTP</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header>
+    <h1>پایش HTTP</h1>
+    <button id="logout" hidden>خروج</button>
+  </header>
+  <p id="message" role="status" hidden></p>
+
+  <main id="auth">
+    <form id="login-form" novalidate>
+      <h2>ورود یا ثبت‌نام</h2>
+      <label>نام کاربری <input name="username" dir="ltr" autocomplete="username"></label>
+      <label>گذرواژه <input name="password" type="password" dir="ltr" autocomplete="current-password"></label>
+      <button value="login">ورود</button>
+      <button value="register" class="secondary">ثبت‌نام</button>
+    </form>
+    <form id="server-form" novalidate>
+      <label>آدرس سرور <input name="base" dir="ltr"></label>
+      <button class="secondary">ذخیرهٔ آدرس</button>
+    </form>
+  </main>
+
+  <main id="dashboard" hidden>
+    <form id="add-form" novalidate>
+      <h2>ثبت آدرس جدید</h2>
+      <label>آدرس <input name="url" dir="ltr" placeholder="https://example.com"></label>
+      <label>بازهٔ پایش (ثانیه) <input name="interval_seconds" type="number" value="30"></label>
+      <label>آستانهٔ خطا <input name="failure_threshold" type="number" value="3"></label>
+      <button>ثبت آدرس</button>
+    </form>
+
+    <section>
+      <h2>آدرس‌های من</h2>
+      <button id="refresh" class="secondary">دریافت مجدد</button>
+      <ul id="urls"></ul>
+    </section>
+
+    <section id="details" hidden>
+      <h2 id="details-title" dir="ltr"></h2>
+      <form id="stats-form" novalidate>
+        <label>تاریخ (UTC) <input name="date" type="date"></label>
+        <button>نمایش آمار</button>
+      </form>
+      <div id="stats"></div>
+      <h3>هشدارها</h3>
+      <ul id="alerts"></ul>
+    </section>
+  </main>
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
