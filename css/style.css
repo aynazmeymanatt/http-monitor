@@ -1,0 +1,39 @@
+:root { --ink: #17252f; --bg: #eef2f4; --card: #fff; --main: #175e7a; --up: #19764a; --down: #b3261e; --pending: #8a6100; }
+* { box-sizing: border-box; }
+[hidden] { display: none !important; }
+body { font-family: Vazirmatn, Tahoma, sans-serif; background: var(--bg); color: var(--ink); max-width: 60rem; margin: auto; padding: 1rem; line-height: 1.7; }
+header { display: flex; justify-content: space-between; align-items: center; }
+form, section { background: var(--card); padding: 1rem; border-radius: 8px; margin-bottom: 1rem; }
+section form { padding: 0; }
+form { display: flex; flex-wrap: wrap; gap: .75rem; align-items: end; }
+h2 { width: 100%; margin: 0; font-size: 1.15rem; }
+label { display: flex; flex-direction: column; flex: 1 1 10rem; }
+input, button { font: inherit; padding: .4rem .7rem; border-radius: 6px; border: 1px solid #9aabb5; }
+button { background: var(--main); color: #fff; cursor: pointer; }
+button.secondary { background: #fff; color: var(--main); }
+button:disabled { opacity: .5; cursor: wait; }
+ul { list-style: none; padding: 0; }
+li { border-inline-start: 6px solid #9aabb5; padding: .5rem .75rem; margin-bottom: .75rem; background: var(--bg); overflow-wrap: anywhere; }
+li.up { border-color: var(--up); } li.up strong { color: var(--up); }
+li.down { border-color: var(--down); } li.down strong { color: var(--down); }
+li.pending { border-color: var(--pending); } li.pending strong { color: var(--pending); }
+#message { padding: .75rem 1rem; border-radius: 6px; background: #dcecf3; position: sticky; top: 0; }
+#message.error { background: #fbe0de; color: var(--down); }
+.bar { height: 1rem; background: var(--up); border-radius: 3px; }
+.bar.failed { background: var(--down); }
+
+/* Powder pink and navy theme */
+:root { --bg: #fbf3f4; --main: #263e5c; --pink: #a84d65; --line: #eed3d8; --ink: #43343a; }
+header { background: var(--main); color: #fff; padding: .75rem 1.5rem; border-radius: 0 0 16px 16px; margin-bottom: 1.5rem; }
+h1 { margin: 0; font-size: 1.5rem; }
+#logout { background: #fff; color: var(--main); }
+form, section { border: 1px solid var(--line); border-radius: 14px; }
+section form, li form { border: 0; background: none; padding: 0; }
+#auth form { border-top: 5px solid var(--pink); }
+input { border-color: var(--line); background: #fff; }
+button { border-color: var(--main); }
+button.secondary { color: var(--pink); border-color: var(--pink); }
+h2, h3 { color: var(--pink); }
+li { background: var(--bg); border-radius: 10px; }
+#message { background: #f4dde1; }
+#message.error { background: #fbe0de; }
